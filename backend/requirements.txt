@@ -1,0 +1,243 @@
+# ============================================================================
+# BACKEND SERVICE DEPENDENCIES
+# ============================================================================
+# Installation: pip install -r backend/requirements.txt
+
+# ============================================================================
+# WEB FRAMEWORK
+# ============================================================================
+
+fastapi==0.109.0
+# WHY: Modern async web framework for building REST APIs
+# ALTERNATIVES:
+#   - Flask: Synchronous, older, more mature ecosystem
+#   - Django: Full-stack, includes ORM, more heavyweight
+# CHOICE: FastAPI for async support, automatic OpenAPI docs, type safety
+
+uvicorn[standard]==0.27.0
+# WHY: ASGI server to run FastAPI application
+# COMPONENTS:
+#   - uvicorn: Core ASGI server
+#   - [standard]: Includes performance extras (uvloop, httptools)
+# ALTERNATIVES:
+#   - hypercorn: Another ASGI server
+#   - daphne: Django Channels ASGI server
+# CHOICE: Uvicorn is FastAPI's recommended server, better performance
+
+pydantic==2.5.3
+# WHY: Data validation and serialization (used by FastAPI)
+# FEATURES:
+#   - Type validation (ensures API contracts)
+#   - JSON serialization
+#   - Settings management
+# NOTE: FastAPI depends on this, but listing explicitly for visibility
+
+# ============================================================================
+# DATABASE
+# ============================================================================
+
+asyncpg==0.29.0
+# WHY: Async PostgreSQL driver (fastest Python PostgreSQL driver)
+# PERFORMANCE: 3x faster than psycopg2 in benchmarks
+# ASYNC: Non-blocking database operations (works with FastAPI)
+# ALTERNATIVES:
+#   - psycopg2: Synchronous, older, stable
+#   - psycopg3: New version with async support
+#   - SQLAlchemy + asyncpg: ORM layer on top
+# CHOICE: Direct asyncpg for maximum performance, minimal abstraction
+
+# ============================================================================
+# TASK SCHEDULING
+# ============================================================================
+
+APScheduler==3.10.4
+# WHY: Advanced Python scheduler for running jobs at intervals
+# FEATURES:
+#   - Cron-like scheduling (run at specific times)
+#   - Interval scheduling (run every N seconds/minutes/hours)
+#   - Date scheduling (run at specific datetime)
+#   - Multiple job stores (memory, database, Redis)
+#   - Multiple executors (thread pool, process pool, async)
+# ALTERNATIVES:
+#   - Celery: Distributed task queue (requires message broker)
+#   - schedule: Simpler but less features
+#   - cron: OS-level (not cross-platform)
+# CHOICE: APScheduler for rich features, no external dependencies
+
+# ============================================================================
+# EXISTING PROJECT DEPENDENCIES (from main requirements.txt)
+# ============================================================================
+# These are needed because backend imports analysis modules
+
+yfinance==0.2.33
+# WHY: Fetch stock data from Yahoo Finance
+# USAGE: backend.scheduler calls data.data_loader which uses yfinance
+
+pandas==2.1.4
+# WHY: Data manipulation and analysis
+# USAGE: All analysis modules use DataFrame
+
+numpy==1.26.2
+# WHY: Numerical computing (used by pandas and statsmodels)
+
+statsmodels==0.14.1
+# WHY: ARIMA time series modeling
+# USAGE: models.arima_model uses statsmodels for predictions
+
+matplotlib==3.8.2
+# WHY: Visualization (though backend might not generate plots)
+# USAGE: visualization.plots (if backend needs to generate charts)
+
+scikit-learn==1.3.2
+# WHY: Machine learning utilities
+# USAGE: preprocessing.preprocessor uses sklearn for train/test split
+
+# ============================================================================
+# LOGGING AND MONITORING
+# ============================================================================
+
+python-json-logger==2.0.7
+# WHY: Structured logging in JSON format
+# BENEFITS:
+#   - Machine-readable logs
+#   - Easy parsing by log aggregation tools
+#   - Better for production monitoring
+# USAGE: Configure logging to output JSON for Cloudwatch/Splunk
+
+# ============================================================================
+# CONFIGURATION MANAGEMENT
+# ============================================================================
+
+python-dotenv==1.0.0
+# WHY: Load environment variables from .env file
+# SECURITY: Don't hardcode database passwords in code
+# USAGE:
+#   - Create .env file with DB_PASSWORD=secret
+#   - Code reads: os.getenv('DB_PASSWORD')
+#   - .env not committed to git (.gitignore)
+
+# ============================================================================
+# OPTIONAL: PRODUCTION ENHANCEMENTS
+# ============================================================================
+
+# gunicorn==21.2.0
+# WHY: Production WSGI/ASGI server with process management
+# USAGE: gunicorn backend.main:app -k uvicorn.workers.UvicornWorker
+# NOTE: Uncomment for production deployment
+
+# sentry-sdk[fastapi]==1.40.0
+# WHY: Error tracking and monitoring
+# FEATURES:
+#   - Automatic error reporting
+#   - Performance monitoring
+#   - Release tracking
+# USAGE: sentry_sdk.init(dsn="your-sentry-dsn")
+# NOTE: Uncomment if using Sentry
+
+# prometheus-fastapi-instrumentator==6.1.0
+# WHY: Expose Prometheus metrics from FastAPI
+# METRICS:
+#   - Request count
+#   - Request duration
+#   - Error rate
+# USAGE: Instrumentator().instrument(app).expose(app)
+# NOTE: Uncomment for Prometheus monitoring
+
+# redis==5.0.1
+# WHY: Caching, session storage, or Celery message broker
+# USAGE:
+#   - Cache frequently accessed signals
+#   - Distributed locks for scheduler
+#   - Rate limiting
+# NOTE: Uncomment if using Redis
+
+# sqlalchemy[asyncio]==2.0.25
+# WHY: ORM layer for database operations
+# BENEFITS:
+#   - Higher-level abstraction
+#   - Database migrations (Alembic)
+#   - Relationship management
+# TRADE-OFFS:
+#   - Slower than raw asyncpg
+#   - More complex
+# NOTE: Uncomment if preferring ORM over raw SQL
+
+# ============================================================================
+# DEVELOPMENT DEPENDENCIES
+# ============================================================================
+
+# pytest==7.4.3
+# WHY: Testing framework
+# USAGE: pytest tests/
+
+# pytest-asyncio==0.21.1
+# WHY: Async test support for pytest
+# USAGE: Test async functions (database, API endpoints)
+
+# httpx==0.26.0
+# WHY: Async HTTP client for testing FastAPI
+# USAGE: Test API endpoints with async requests
+
+# black==23.12.1
+# WHY: Code formatter (opinionated, consistent style)
+
+# flake8==7.0.0
+# WHY: Linter (find bugs, style issues)
+
+# mypy==1.8.0
+# WHY: Static type checker
+# USAGE: Catch type errors before runtime
+
+# NOTE: Development dependencies typically in separate requirements-dev.txt
+
+# ============================================================================
+# INSTALLATION NOTES
+# ============================================================================
+
+# INSTALL ALL DEPENDENCIES:
+#   pip install -r backend/requirements.txt
+
+# INSTALL WITH UV (faster):
+#   uv pip install -r backend/requirements.txt
+
+# CREATE VIRTUAL ENVIRONMENT FIRST:
+#   python -m venv venv
+#   source venv/bin/activate  # Linux/Mac
+#   venv\Scripts\activate     # Windows
+
+# VERIFY INSTALLATION:
+#   pip list
+#   pip check  # Check for conflicts
+
+# UPDATE DEPENDENCIES:
+#   pip install --upgrade -r backend/requirements.txt
+
+# FREEZE EXACT VERSIONS (for reproducibility):
+#   pip freeze > backend/requirements-lock.txt
+
+# ============================================================================
+# PRODUCTION DEPLOYMENT NOTES
+# ============================================================================
+
+# POSTGRESQL:
+#   Install PostgreSQL 14+ on server
+#   Create database: CREATE DATABASE trading_signals;
+#   Set strong password, create dedicated user
+
+# ENVIRONMENT VARIABLES:
+#   Set via .env file or system environment:
+#   - DB_HOST=localhost
+#   - DB_PORT=5432
+#   - DB_NAME=trading_signals
+#   - DB_USER=trading_user
+#   - DB_PASSWORD=strong_password
+#   - LOG_LEVEL=INFO
+
+# RUN BACKEND:
+#   Development: python backend/main.py
+#   Production: gunicorn backend.main:app -k uvicorn.workers.UvicornWorker -w 4
+
+# MONITORING:
+#   - Health check: curl http://localhost:8000/
+#   - API docs: http://localhost:8000/api/docs
+#   - Scheduler status: http://localhost:8000/api/admin/scheduler/status

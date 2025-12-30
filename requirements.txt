@@ -1,0 +1,41 @@
+# Stock Signal Prediction System - Dependencies
+# Python 3.10.11 required
+
+# Data fetching
+yfinance>=0.2.28
+
+# Data manipulation
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Statistical modeling
+statsmodels>=0.14.0
+
+# ARIMA auto-selection (optional, for faster order selection)
+pmdarima>=2.0.0
+
+# Machine learning (for Phase 2 - XGBoost model)
+scikit-learn>=1.3.0
+
+# Optional: Progress bars (for better UX)
+# tqdm>=4.65.0
+
+# Optional: Jupyter notebook support (for interactive analysis)
+# jupyter>=1.0.0
+# ipython>=8.12.0
+
+# Installation instructions:
+#
+# Using uv (recommended):
+#   uv pip install -r requirements.txt
+#
+# Using pip:
+#   pip install -r requirements.txt
+#
+# To create virtual environment with uv:
+#   uv venv --python 3.10.11
+#   source .venv/Scripts/activate  (on Windows)
+#   source .venv/bin/activate      (on Linux/Mac)
